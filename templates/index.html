@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CricSense AI | Advanced Analytics</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Top Navigation -->
+        <header>
+            <div class="logo-section">
+                <div class="logo-text">CRICSENSE<span style="color: var(--accent);">.AI</span></div>
+            </div>
+            
+            <div class="status-center">
+                <div class="live-badge">
+                    <div class="badge-dot"></div>
+                    <span>LIVE STATUS: ONLINE</span>
+                </div>
+            </div>
+            
+            <div class="fps-counter" id="fps-counter">FPS: 0</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-layout">
+            <!-- Left: Video Feed -->
+            <section class="video-container">
+                <img src="{% url 'video_feed' %}" id="video-feed" alt="Neural Analysis Feed">
+                
+                <div class="feed-overlay">
+                    <div class="live-badge" style="background: rgba(0,0,0,0.5); border-color: var(--glass-border);">
+                        <span>4K NEURAL STREAM</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Sidebar -->
+            <aside class="sidebar">
+                <!-- Prediction Card -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Shot Classification</h3>
+                        <div class="badge-dot"></div>
+                    </div>
+                    <div class="prediction-box">
+                        <div id="predicted-shot">WAITING...</div>
+                        <div class="confidence-metrics">
+                            <div class="confidence-header">
+                                <span>Confidence</span>
+                                <span id="conf-pct">0.0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="confidence-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls Card -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Engine Controls</h3>
+                    </div>
+                    <div class="control-grid">
+                        <button id="toggle-detection" class="primary-btn">Initialize Detection</button>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                            <button id="end-session" class="secondary-btn" style="color: var(--neon-red); border-color: var(--neon-red);">End Session</button>
+                            <button class="secondary-btn" onclick="location.reload()">Reset</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Mobile Status Card -->
+                <div class="glass-card status-card">
+                    <div class="mobile-info">
+                        <div class="mobile-dot" id="status-dot"></div>
+                        <span id="mobile-status-text" style="font-size: 12px; font-family: 'Orbitron';">Mobile: Offline</span>
+                    </div>
+                    <div class="live-badge" style="padding: 2px 8px; font-size: 10px;">
+                        ACTIVE
+                    </div>
+                </div>
+
+                <!-- QR Sync Card -->
+                <div class="glass-card" style="text-align: center;">
+                    <div class="card-header">
+                        <h3>Remote Sync</h3>
+                    </div>
+                    <div class="qr-box">
+                        <img src="{% url 'qr_code' %}" alt="Sync QR">
+                    </div>
+                    <p style="font-size: 10px; color: var(--text-dim); margin-top: 10px; word-break: break-all;">
+                        {{ mobile_url }}
+                    </p>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Logs Panel -->
+        <footer class="logs-panel">
+            <div class="log-container" id="log-list">
+                <div class="log-line">
+                    <span class="log-timestamp">[SYSTEM]</span> Neural engine initialized. Awaiting input stream...
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

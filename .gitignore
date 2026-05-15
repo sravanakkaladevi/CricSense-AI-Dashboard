@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+*.log
+
+# Project Specific
+static/assets/qr_code.png
+models/*.task
+models/*.pkl
+
+# OS
+.DS_Store
+Thumbs.db

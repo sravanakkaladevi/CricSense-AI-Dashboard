@@ -1,0 +1,10 @@
+Flask
+Flask-SocketIO
+opencv-python
+mediapipe
+numpy
+pandas
+scikit-learn
+joblib
+qrcode[pil]
+eventlet
